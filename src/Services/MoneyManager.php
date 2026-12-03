@@ -15,7 +15,7 @@ final class MoneyManager
 {
     public function __construct(
         private readonly CurrencyPrecisionRegistry $currencies,
-        private readonly RoundingMode $roundingMode = RoundingMode::HALF_UP,
+        private readonly RoundingMode $roundingMode = RoundingMode::HalfUp,
         private readonly string $defaultCurrency = 'USD',
     ) {
     }
@@ -52,21 +52,21 @@ final class MoneyManager
     }
 
     public function settle(
-        Money|RationalMoney $amount,
-        ?int $scale = null,
-        ?RoundingMode $roundingMode = null,
-    ): Money {
-        $currency = $amount->getCurrency()->getCurrencyCode();
-        $scale ??= $this->currencies->precision($currency);
-        $this->assertScale($scale);
+    Money|RationalMoney $amount,
+    ?int $scale = null,
+    ?RoundingMode $roundingMode = null,
+	): Money {
+	    $currency = $amount->getCurrency()->getCurrencyCode();
+	    $scale ??= $this->currencies->precision($currency);
+	    $this->assertScale($scale);
 
-        return Money::of(
-            $amount->getAmount(),
-            $amount->getCurrency(),
-            new CustomContext($scale),
-            $roundingMode ?? $this->roundingMode,
-        );
-    }
+	    return Money::of(
+		$amount->getAmount(),
+		$amount->getCurrency(),
+		new CustomContext($scale),
+		$roundingMode ?? $this->roundingMode,
+	    );
+	}
 
     public function percentage(
         Money|RationalMoney $base,
